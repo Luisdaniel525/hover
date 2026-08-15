@@ -1,0 +1,37 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: url('https://logos-world.net/wp-content/uploads/2020/04/KFC-Logo.png') no-repeat center center fixed; /* Cambia esta URL por la imagen que desees */
+    background-size: cover;
+}
+
+.glass-effect {
+    width: 300px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.1); /* Fondo blanco para el efecto vidrio */
+    border-radius: 15px;
+    backdrop-filter: blur(10px); /* Efecto de vidrio */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s, transform 0.3s;
+}
+
+.title {
+    font-size: 24px;
+    color: white;
+    text-align: center;
+}
+
+.glass-effect.active {
+    background: rgba(0, 120, 255, 0.5); /* Cambia el color de fondo al pasar el mouse */
+    transform: scale(1.05); /* Efecto de aumento */
+}
