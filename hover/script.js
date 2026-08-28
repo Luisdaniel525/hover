@@ -1,11 +1,40 @@
-const hoverBox = document.getElementById('hover-box');
+const items = document.querySelectorAll(".item");
 
-hoverBox.addEventListener('mouseenter', () => {
-    hoverBox.classList.add('active');
-    hoverBox.style.backgroundImage = "url('https://example.com/image2.jpg')"; // Cambia esta URL por la imagen que quieras al pasar el mouse
-});
+items.forEach((item) => {
+    item.clicked = false;
 
-hoverBox.addEventListener('mouseleave', () => {
-    hoverBox.classList.remove('active');
-    hoverBox.style.backgroundImage = "url('')"; // Quítale la imagen al salir
+    item.addEventListener("click", () => {
+
+        
+        if (item.clicked) {
+            gsap.to(item, {
+                width: "15vw",
+                duration: 1.5,
+                ease: "elastic.out(1, 0.6)"
+            });
+
+            item.clicked = false;
+            return;
+        }
+
+        
+        items.forEach((it) => {
+            it.clicked = false;
+
+            gsap.to(it, {
+                width: "15vw",
+                duration: 1,
+                ease: "power2.out"
+            });
+        });
+
+        
+        item.clicked = true;
+
+        gsap.to(item, {
+            width: "45vw",
+            duration: 1.5,
+            ease: "elastic.out(1, 0.6)"
+        });
+    });
 });
